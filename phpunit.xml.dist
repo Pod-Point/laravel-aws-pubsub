@@ -15,4 +15,8 @@
             <directory suffix=".php">./tests/</directory>
         </testsuite>
     </testsuites>
+    <php>
+        <!-- The AWS SDK warns that PHP 7 is deprecated, which older Laravel versions turn into test errors -->
+        <env name="AWS_SUPPRESS_PHP_DEPRECATION_WARNING" value="true"/>
+    </php>
 </phpunit>

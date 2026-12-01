@@ -20,6 +20,12 @@ class EventServiceProvider extends ServiceProvider
      */
     public function register()
     {
+        // Laravel 8 registers the $listen mappings in register() rather than boot(),
+        // and Laravel 5.4 to 5.7 have no parent register() to call.
+        if (method_exists(ServiceProvider::class, 'register')) {
+            parent::register();
+        }
+
         $this->registerSnsBroadcaster();
 
         $this->registerSqsSnsQueueConnector();
