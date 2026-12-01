@@ -37,14 +37,18 @@ jobs:
             testbench: ^5
             php: 7.2.5
 
+          - laravel: 8.*
+            testbench: ^6.25
+            php: 7.4
+
     name: PHP ${{ matrix.php }} - Laravel ${{ matrix.laravel }}
 
     steps:
       -   name: Checkout code
-          uses: actions/checkout@v2
+          uses: actions/checkout@v4
 
       -   name: Cache dependencies
-          uses: actions/cache@v2
+          uses: actions/cache@v4
           with:
             path: ~/.composer/cache/files
             key: dependencies-laravel-${{ matrix.laravel }}-php-${{ matrix.php }}-composer-${{ hashFiles('composer.json') }}
@@ -60,7 +64,10 @@ jobs:
           run: |
             composer require "laravel/framework:${{ matrix.laravel }}" --no-interaction --no-update
             composer require "orchestra/testbench:${{ matrix.testbench }}" --no-interaction --no-update
-            composer update --prefer-dist --no-interaction --no-progress --no-plugins
+            # Composer 2.9+ refuses Laravel releases with security advisories; older Composer lacks the flag
+            FLAGS=""
+            if composer update --help | grep -q -- "--no-security-blocking"; then FLAGS="--no-security-blocking"; fi
+            composer update --prefer-dist --no-interaction --no-progress --no-plugins $FLAGS
 
       -   name: Execute tests
           run: vendor/bin/phpunit

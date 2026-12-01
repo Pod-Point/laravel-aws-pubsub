@@ -20,6 +20,9 @@ class EventServiceProvider extends ServiceProvider
      */
     public function register()
     {
+        // Laravel 8 registers the $listen mappings in register() rather than boot()
+        parent::register();
+
         $this->registerSnsBroadcaster();
 
         $this->registerSqsSnsQueueConnector();

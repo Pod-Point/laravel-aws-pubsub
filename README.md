@@ -27,10 +27,10 @@ This part is pretty straight forward, we simply have to listen to these messages
 
 ## Installation
 
-You can install the package on a Laravel 8+ application via composer:
+This 0.0.x line supports Laravel 5.4 to 8. You can install it via composer:
 
 ```bash
-composer require pod-point/laravel-aws-pubsub
+composer require pod-point/laravel-aws-pubsub:~0.0.7
 ```
 
 This package needs a separate Service Provider, please install it by running:
