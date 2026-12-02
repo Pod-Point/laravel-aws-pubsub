@@ -27,7 +27,7 @@ This part is pretty straight forward, we simply have to listen to these messages
 
 ## Installation
 
-This 0.0.x line supports Laravel 5.4 to 8. You can install it via composer:
+This 0.0.x line supports Laravel 5.4 to 8, and PHP 8 on Laravel 8. You can install it via composer:
 
 ```bash
 composer require pod-point/laravel-aws-pubsub:~0.0.7
