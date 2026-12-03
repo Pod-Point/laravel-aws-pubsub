@@ -41,9 +41,7 @@
     },
     "extra": {
         "laravel": {
-            "providers": [
-                "PodPoint\\AwsPubSub\\AwsPubSubServiceProvider"
-            ]
+            "providers": ["PodPoint\\AwsPubSub\\AwsPubSubServiceProvider"]
         }
     },
     "scripts": {
