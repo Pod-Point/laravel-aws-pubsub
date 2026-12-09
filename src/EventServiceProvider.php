@@ -36,9 +36,12 @@ class EventServiceProvider extends ServiceProvider
      */
     protected function registerSnsBroadcaster()
     {
-        $this->app->resolving(BroadcastManager::class, function (BroadcastManager $manager) {
-            $manager->extend('sns', function (Container $app, array $config) {
-                return $this->createSnsDriver($config);
+        // Laravel 13 rebinds $this in extend() callbacks to the manager, so capture the provider
+        $provider = $this;
+
+        $this->app->resolving(BroadcastManager::class, function (BroadcastManager $manager) use ($provider) {
+            $manager->extend('sns', function (Container $app, array $config) use ($provider) {
+                return $provider->createSnsDriver($config);
             });
         });
     }
@@ -81,9 +84,12 @@ class EventServiceProvider extends ServiceProvider
      */
     protected function registerEventBridgeBroadcaster()
     {
-        $this->app->resolving(BroadcastManager::class, function (BroadcastManager $manager) {
-            $manager->extend('eventbridge', function (Container $app, array $config) {
-                return $this->createEventBridgeDriver($config);
+        // Laravel 13 rebinds $this in extend() callbacks to the manager, so capture the provider
+        $provider = $this;
+
+        $this->app->resolving(BroadcastManager::class, function (BroadcastManager $manager) use ($provider) {
+            $manager->extend('eventbridge', function (Container $app, array $config) use ($provider) {
+                return $provider->createEventBridgeDriver($config);
             });
         });
     }
