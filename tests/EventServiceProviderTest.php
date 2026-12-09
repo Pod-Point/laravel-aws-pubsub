@@ -2,10 +2,13 @@
 
 namespace PodPoint\AwsPubSub\Tests;
 
+use Illuminate\Contracts\Broadcasting\Factory as BroadcastManager;
 use Illuminate\Support\Facades\Event;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PodPoint\AwsPubSub\EventServiceProvider;
+use PodPoint\AwsPubSub\Pub\Broadcasting\Broadcasters\EventBridgeBroadcaster;
+use PodPoint\AwsPubSub\Pub\Broadcasting\Broadcasters\SnsBroadcaster;
 
 class EventServiceProviderTest extends TestCase
 {
@@ -142,6 +145,25 @@ class EventServiceProviderTest extends TestCase
 
         $this->assertCount(1, Event::getListeners('foo'));
         $this->assertCount(2, Event::getListeners('bar'));
+    }
+
+    #[Test]
+    /** @test */
+    public function it_resolves_the_sns_and_eventbridge_broadcasters()
+    {
+        $this->app['config']->set('broadcasting.connections.sns', [
+            'driver' => 'sns',
+            'region' => 'eu-west-1',
+        ]);
+        $this->app['config']->set('broadcasting.connections.eventbridge', [
+            'driver' => 'eventbridge',
+            'region' => 'eu-west-1',
+        ]);
+
+        $manager = $this->app->make(BroadcastManager::class);
+
+        $this->assertInstanceOf(SnsBroadcaster::class, $manager->connection('sns'));
+        $this->assertInstanceOf(EventBridgeBroadcaster::class, $manager->connection('eventbridge'));
     }
 }
 
